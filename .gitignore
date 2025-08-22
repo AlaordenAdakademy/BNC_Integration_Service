@@ -1,0 +1,60 @@
+# #################### #
+# Archivos de Entorno  #
+# #################### #
+
+# Entornos virtuales de Python
+# No subir las dependencias, se instalan con requirements.txt
+venv/
+env/
+.venv/
+*/venv/
+*/env/
+*/.venv/
+
+# Archivos de secretos y configuración local
+# ¡CRÍTICO! Nunca subir credenciales al repositorio.
+.env
+*.env
+.env.*
+
+# Archivos de caché de sesión y logs generados por la aplicación
+bnc_session.json
+*.log
+logs/
+
+# #################### #
+# Caché de Python      #
+# #################### #
+__pycache__/
+*.py[cod]
+*$py.class
+
+# #################### #
+# Configuración del OS #
+# #################### #
+.DS_Store
+Thumbs.db
+
+# #################### #
+# Configuración IDEs   #
+# #################### #
+.vscode/
+.idea/
+*.swp
+*~
+
+# #################### #
+# Dependencias y Build #
+# #################### #
+*.egg-info/
+dist/
+build/
+wheels/
+*.egg
+.pytest_cache/
+.tox/
+
+# #################### #
+# Archivos Streamlit   #
+# #################### #
+.streamlit/
