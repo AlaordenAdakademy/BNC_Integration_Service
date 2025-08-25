@@ -12,8 +12,20 @@ from .crypto_utils import calculate_sha256, encrypt_aes, decrypt_aes
 # Cargar variables de entorno desde el archivo .env
 load_dotenv()
 
-BASE_URL = "https://servicios.bncenlinea.com:16500/api"
 CACHE_FILE_PATH = "bnc_session.json"
+BNC_URL_PRODUCTION = "https://servicios.bncenlinea.com:16000/api"
+BNC_URL_DEVELOPMENT = "https://servicios.bncenlinea.com:16500/api"
+
+# Seleccionar la URL base según la variable de entorno
+# Si BNC_ENVIRONMENT no está definida, se usará 'development' por defecto.
+ENVIRONMENT = os.getenv("BNC_ENVIRONMENT", "development")
+
+if ENVIRONMENT == "production":
+    BASE_URL = BNC_URL_PRODUCTION
+    logging.info("Ejecutando en modo PRODUCCIÓN.")
+else:
+    BASE_URL = BNC_URL_DEVELOPMENT
+    logging.info("Ejecutando en modo DESARROLLO.")
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
