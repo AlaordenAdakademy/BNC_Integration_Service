@@ -28,6 +28,11 @@ def get_api_key(api_key_header: str = Security(api_key_header)):
         )
 
 # --- Modelos de Datos (Pydantic) para validar las entradas ---
+class ValidateTransactionRequest(BaseModel):
+    reference: int
+    amount: float = None
+    date_movement: str = None
+
 class ValidateP2PRequest(BaseModel):
     phone_number: str
     bank_code: int
@@ -35,6 +40,22 @@ class ValidateP2PRequest(BaseModel):
     reference: int
 
 # --- Endpoints de la API ---
+@app.post("/validate", dependencies=[Security(get_api_key)])
+async def validate_transaction_endpoint(request_data: ValidateTransactionRequest):
+    """
+    Endpoint para validar una transacción por referencia.
+    """
+    try:
+        response = bnc_client.validate_transaction(
+            reference=request_data.reference,
+            amount=request_data.amount,
+            date_movement=request_data.date_movement
+        )
+        return {"status": "success", "data": response}
+    except BNCAPIError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
 @app.post("/validate-p2p", dependencies=[Security(get_api_key)])
 async def validate_p2p_endpoint(request_data: ValidateP2PRequest):
     """
@@ -70,5 +91,3 @@ async def get_recent_history_endpoint():
         return {"status": "success", "data": response}
     except BNCAPIError as e:
         raise HTTPException(status_code=500, detail=str(e))
-
-# ... Añade aquí más endpoints para las otras funciones ...
