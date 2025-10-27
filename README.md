@@ -27,7 +27,7 @@ Microservicio en Python para la integración con la API de Pagos Electrónicos d
 1.  **Clona el repositorio:**
     ```bash
     git clone https://github.com/AlaordenAdakademy/BNC_Integration_Service.git
-    cd bnc_alaorden
+    cd BNC_Integration_Service
     ```
 
 2.  **Crea y activa un entorno virtual:**

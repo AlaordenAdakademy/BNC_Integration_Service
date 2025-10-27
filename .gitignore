@@ -16,6 +16,7 @@ env/
 .env
 *.env
 .env.*
+!.env.example
 
 # Archivos de caché de sesión y logs generados por la aplicación
 bnc_session.json
