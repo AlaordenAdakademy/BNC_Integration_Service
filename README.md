@@ -105,3 +105,23 @@ Para probar la funcionalidad de forma interactiva en tu máquina local:
 ```bash
 streamlit run ui.py
 ```
+
+### Ejecutar la API localmente (FastAPI)
+
+Si prefieres ejecutar la API sin Docker durante el desarrollo puedes usar uvicorn:
+
+```bash
+# desde la raíz del proyecto, con el entorno virtual activado
+uvicorn api:app --reload --host 0.0.0.0 --port 8000
+```
+
+La documentación automática de OpenAPI estará entonces disponible en:
+
+- http://localhost:8000/docs  (interfaz Swagger UI)
+- http://localhost:8000/redoc  (ReDoc)
+
+Nota: asegúrate de tener el archivo `.env` configurado antes de arrancar la aplicación. No subas `.env` al repositorio.
+
+### Licencia
+
+Este proyecto está licenciado bajo la Licencia MIT — ver el archivo `LICENSE` en la raíz del repositorio para más detalles.
