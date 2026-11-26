@@ -52,15 +52,22 @@ Microservicio en Python para la integración con la API de Pagos Electrónicos d
     # Datos de Identificación de la Cuenta BNC
     BNC_ACCOUNT_NUMBER="TU_NUMERO_DE_CUENTA_AQUI"
     BNC_CLIENT_ID="TU_RIF_O_CEDULA_AQUI"
+    BNC_TERMINAL_ID="TU_TERMINAL_C2P_AQUI"
 
-    # Clave de API para el microservicio interno
+    # Clave de API para el microservicio interno y firma HMAC-SHA256
     INTERNAL_API_KEY="GENERA_UNA_CLAVE_SECRETA_LARGA_Y_ALEATORIA"
 
     # Entorno de la API del BNC ("development" o "production")
     # development -> apunta a https://servicios.bncenlinea.com:16500/api
     # production  -> apunta a https://servicios.bncenlinea.com:16000/api
     BNC_ENVIRONMENT="development"
+    BNC_VERIFY_SSL="true"
     ```
+
+### Endpoints C2P y Seguridad
+- `POST /send-c2p` y `POST /reverse-c2p`: requieren `X-API-Key`, firma HMAC-SHA256 (`X-BNC-Timestamp` + `X-BNC-Signature` sobre `"{ts}." + raw_body`) e idempotencia (`X-Idempotency-Key`) anti-doble-débito.
+- `GET /health`: chequeo rápido de disponibilidad.
+- En `BNC_ENVIRONMENT=production`, `/docs`, `/redoc` y `/openapi.json` se deshabilitan por defecto (`ENABLE_DOCS=true` para habilitarlos).
     
     **Nota importante:** La variable `BNC_ENVIRONMENT` controla a qué URL de la API del BNC se conectará la aplicación. Para pruebas locales, usa `development`. Cuando despliegues la aplicación en un servidor de producción, asegúrate de establecer esta variable a `production`.
 
